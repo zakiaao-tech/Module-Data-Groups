@@ -6,7 +6,7 @@ function calculateMean(list) {
     throw new Error("calculateMean requires a non-empty array");
   }
   for (const number of list) {
-    if (typeof number !== "number") {
+    if (!Number.isFinite(number)) {
       throw new Error("calculateMean requires an array of numbers");
     }
   }

@@ -41,7 +41,7 @@ test("given an array with one number, returns that number", () => {
 // Then it should return the correct mean
 
 test("given negative and decimal numbers, returns the correct mean", () => {
-  expect(calculateMean([-2, 3.5, 4.5])).toBe(2);
+  expect(calculateMean([-2, 3.5, 4.5])).toBeCloseTo(2);
 });
 
 // Given an empty array
@@ -89,6 +89,18 @@ test("given no argument, throws an error", () => {
 
 test("given an array containing a non-number, throws an error", () => {
   expect(() => calculateMean([1, "2", 3])).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
+
+test("given an array containing NaN, throws an error", () => {
+  expect(() => calculateMean([0, NaN])).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
+
+test("given an array containing infinite values, throws an error", () => {
+  expect(() => calculateMean([Infinity, 0, -Infinity])).toThrow(
     "calculateMean requires an array of numbers"
   );
 });
