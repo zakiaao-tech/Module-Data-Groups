@@ -4,7 +4,7 @@ function sum(elements) {
   }
 
   for (const element of elements) {
-    if (typeof element !== "number") {
+    if (!Number.isFinite(element)) {
       throw new Error("sum requires an array of numbers");
     }
   }

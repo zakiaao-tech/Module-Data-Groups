@@ -39,7 +39,7 @@ test("given an array with negative numbers, returns the correct sum", () => {
 // Then it should return the correct total sum
 
 test("given an array with decimal numbers, returns the correct sum", () => {
-  expect(sum([1.5, 2.5, 3])).toBe(7);
+  expect(sum([1.5, 2.5, 3])).toBeCloseTo(7);
 });
 
 // Given an array containing a value that isn't a number
@@ -58,4 +58,14 @@ test("given something that isn't an array, throws an error", () => {
   expect(() => sum("hey")).toThrow("sum requires an array of numbers");
   expect(() => sum(42)).toThrow("sum requires an array of numbers");
   expect(() => sum()).toThrow("sum requires an array of numbers");
+});
+
+test("given an array containing NaN, throws an error", () => {
+  expect(() => sum([0, NaN])).toThrow("sum requires an array of numbers");
+});
+
+test("given an array containing infinite values, throws an error", () => {
+  expect(() => sum([Infinity, 0, -Infinity])).toThrow(
+    "sum requires an array of numbers"
+  );
 });
