@@ -38,6 +38,16 @@ function setAlarm() {
   }, 1000);
 }
 
+function stopCountdown() {
+  clearInterval(countdown);
+  const heading = document.getElementById("timeRemaining");
+  displayTime(0, heading);
+}
+
+window.addEventListener("load", function () {
+  document.getElementById("stop").addEventListener("click", stopCountdown);
+});
+
 // DO NOT EDIT BELOW HERE
 
 var audio = new Audio("alarmsound.mp3");
