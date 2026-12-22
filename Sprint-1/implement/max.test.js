@@ -72,3 +72,9 @@ test("given something that isn't an array, throws an error", () => {
   expect(() => findMax("42")).toThrow("findMax requires an array of numbers");
   expect(() => findMax()).toThrow("findMax requires an array of numbers");
 });
+
+test("given an array containing NaN, throws an error", () => {
+  expect(() => findMax([10, NaN, 20])).toThrow(
+    "findMax requires an array of numbers"
+  );
+});

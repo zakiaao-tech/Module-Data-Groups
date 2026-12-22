@@ -3,7 +3,7 @@ function findMax(elements) {
     throw new Error("findMax requires an array of numbers");
   }
   for (const element of elements) {
-    if (typeof element !== "number") {
+    if (typeof element !== "number" || Number.isNaN(element)) {
       throw new Error("findMax requires an array of numbers");
     }
   }
