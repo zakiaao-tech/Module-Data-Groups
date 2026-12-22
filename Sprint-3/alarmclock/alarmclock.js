@@ -5,6 +5,10 @@ function setAlarm() {
   const seconds = Number(input.value);
   const heading = document.getElementById("timeRemaining");
 
+  if (input.value.trim() === "" || !Number.isFinite(seconds) || seconds <= 0) {
+    return;
+  }
+
   clearInterval(countdown);
   let remainingTime = seconds;
 
