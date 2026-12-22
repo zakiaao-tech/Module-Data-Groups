@@ -1,5 +1,15 @@
 let countdown;
 
+function displayTime(remainingTime, heading) {
+  const minutes = Math.floor(remainingTime / 60);
+  const seconds = remainingTime % 60;
+
+  const formattedMinutes = String(minutes).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
+
+  heading.textContent = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
+}
+
 function setAlarm() {
   const input = document.getElementById("alarmSet");
   const seconds = Number(input.value);
@@ -10,26 +20,16 @@ function setAlarm() {
   }
 
   clearInterval(countdown);
+  pauseAlarm();
+
   let remainingTime = seconds;
 
-  const initialMinutes = Math.floor(remainingTime / 60);
-  const secondsRemaining = remainingTime % 60;
-
-  const formattedMinutes = String(initialMinutes).padStart(2, "0");
-  const formattedSeconds = String(secondsRemaining).padStart(2, "0");
-
-  heading.textContent = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
+  displayTime(remainingTime, heading);
 
   countdown = setInterval(() => {
     remainingTime--;
 
-    const minutes = Math.floor(remainingTime / 60);
-    const seconds = remainingTime % 60;
-
-    const formattedMinutes = String(minutes).padStart(2, "0");
-    const formattedSeconds = String(seconds).padStart(2, "0");
-
-    heading.textContent = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
+    displayTime(remainingTime, heading);
 
     if (remainingTime === 0) {
       clearInterval(countdown);
